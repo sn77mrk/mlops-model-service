@@ -36,7 +36,7 @@ bash scripts/kind_demo.sh       # optional: Kubernetes on kind
 | 26 pytest tests (training, registry, API, drift) | passing on macOS (Python 3.12) and in the sandbox; CI result: see the Actions tab |
 | Serving + drift demo over real HTTP | run, output in `results/DEMO.md` |
 | Docker image | built and smoke-tested on macOS (Docker Desktop): 50 predictions, invalid payload gives 422, `/metrics` works; output in `results/DOCKER_SMOKE.txt`. Image is large (1.4 GB on disk) because MLflow is installed in it |
-| Kubernetes manifests | applied only to a local kind cluster, if `results/KIND.txt` exists; never to a cloud cluster |
+| Kubernetes manifests | applied to a local kind cluster (2 replicas rolled out and Running, 50 predictions through the Service via port-forward; output in `results/KIND.txt`). Not applied to any cloud cluster. The HPA is created but shows `<unknown>` CPU because kind has no metrics-server, so autoscaling itself was not exercised |
 | Production use | none: synthetic data, no auth, no real traffic |
 
 ## Design notes
