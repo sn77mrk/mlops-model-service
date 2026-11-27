@@ -15,5 +15,5 @@ kubectl get pods,svc,hpa | tee results/KIND.txt
 kubectl port-forward svc/credit-scoring 8080:80 >/dev/null 2>&1 &
 PF=$!; trap 'kill $PF 2>/dev/null || true' EXIT; sleep 3
 source .venv/bin/activate
-python scripts/smoke_container.py http://localhost:8080 | tee -a results/KIND.txt
+PYTHONPATH=. python scripts/smoke_container.py http://localhost:8080 | tee -a results/KIND.txt
 echo "Delete the cluster when done: kind delete cluster --name mlops"

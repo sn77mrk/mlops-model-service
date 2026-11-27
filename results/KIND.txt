@@ -1,0 +1,11 @@
+NAME                                 READY   STATUS    RESTARTS   AGE
+pod/credit-scoring-8fc6c48c6-hnl84   1/1     Running   0          64s
+pod/credit-scoring-8fc6c48c6-r8jn8   1/1     Running   0          64s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/credit-scoring   ClusterIP   10.96.138.187   <none>        80/TCP    64s
+service/kubernetes       ClusterIP   10.96.0.1       <none>        443/TCP   80s
+
+NAME                                                 REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/credit-scoring   Deployment/credit-scoring   cpu: <unknown>/70%   2         6         2          65s
+OK: 50 predictions (mean p=0.200), invalid payload -> 422, /metrics exposes counters
