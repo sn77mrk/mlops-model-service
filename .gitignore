@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+mlruns/
+mlflow.db
+logs/
+release/model/
+release/*.json
+.pytest_cache/
+*.tgz

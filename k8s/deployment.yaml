@@ -1,0 +1,27 @@
+# Not applied to a real cluster by the author; scripts/kind_demo.sh applies it to a local kind cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: credit-scoring, labels: { app: credit-scoring } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: credit-scoring } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata:
+      labels: { app: credit-scoring }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      containers:
+        - name: scoring
+          image: credit-scoring:local
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: PREDICTION_LOG, value: /logs/predictions.jsonl }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 10, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 15, periodSeconds: 10 }
+          volumeMounts: [{ name: logs, mountPath: /logs }]
+      volumes: [{ name: logs, emptyDir: {} }]

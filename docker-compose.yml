@@ -1,0 +1,6 @@
+services:
+  scoring:
+    build: .
+    image: credit-scoring:local
+    ports: ["8000:8000"]
+    volumes: ["./logs:/logs"]

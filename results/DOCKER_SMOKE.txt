@@ -1,0 +1,3 @@
+OK: 50 predictions (mean p=0.200), invalid payload -> 422, /metrics exposes counters
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+credit-scoring:local   3a1cfb7e6e7c       1.36GB          298MB   U    
