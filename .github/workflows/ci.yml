@@ -11,8 +11,14 @@ jobs:
       - run: PYTHONPATH=. pytest -q
       - run: PYTHONPATH=. python scripts/demo.py
       - run: PYTHONPATH=. python scripts/export_release.py
-      - run: docker build -t credit-scoring:ci .
-      - run: |
-          docker run -d --name s -p 8000:8000 credit-scoring:ci
-          for i in $(seq 1 40); do curl -sf localhost:8000/ready && break; sleep 1; done
-          PYTHONPATH=. python scripts/smoke_container.py http://localhost:8000
+      - name: Build image
+        run: docker build -t credit-scoring:ci .
+      - name: Run container
+        run: |
+          docker images
+          docker run -d --name scoring -p 8080:8000 credit-scoring:ci || { echo "docker run failed"; docker ps -a; exit 1; }
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 60); do curl -sf localhost:8080/ready && break; sleep 1; done
+          docker logs scoring || true
+          PYTHONPATH=. python scripts/smoke_container.py http://localhost:8080
